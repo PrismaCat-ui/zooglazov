@@ -4,6 +4,13 @@
 
 Внешних зависимостей нет: Node.js-сервер на встроенных модулях + SPA на чистом JavaScript. Запускается одной командой `node server.js`.
 
+**Опубликованная демо-версия (GitHub Pages):**
+- Сайт: **https://prismacat-ui.github.io/zooglazov/**
+- Админ-панель: **https://prismacat-ui.github.io/zooglazov/admin.html** — демо-пароль `bunny-demo`
+- Исходный код: https://github.com/PrismaCat-ui/zooglazov
+
+> На GitHub Pages работает статическая демо-версия: изменения из админ-панели публикуются в демо-хранилище (textdb.online) и становятся видны всем посетителям, а фото сохраняются как data-URL. Это удобно для показа покупателю. Для боевого сайта с защищённой админкой, хранением фото на диске и работой без внешних сервисов используйте Node.js-сервер из этого репозитория.
+
 ## Что умеет сайт
 
 **Публичная часть**
@@ -116,6 +123,29 @@ server {
 
 В `.env` на сервере задайте `ADMIN_PASSWORD`, `SITE_URL=https://example.ru`, `HOST=127.0.0.1` и `TRUST_PROXY=1`.
 
+## Публикация на GitHub Pages (статическая демо-версия)
+
+Проект опубликован как проект сайта GitHub Pages: https://prismacat-ui.github.io/zooglazov/ (ветка `main`, каталог `docs/`).
+
+Как это устроено:
+
+- `node scripts/build-pages.js` собирает статическую версию в `docs/`: сайт и админ-панель под префиксом `/zooglazov/`, hash-маршрутизация (`#/animals/...`), `404.html` с редиректом старых путей.
+- `assets/js/model.js` — та же модель валидации `shared/model.js`, собранная для браузера; `static/static-api.js` перехватывает `/api/*` и работает без Node.js.
+- Контент читается из `https://textdb.online/<ключ>` (если публикации ещё нет или сервис недоступен — показывается `docs/data/content.json`). Изменения из админки публикуются туда же и сразу видны всем посетителям; загруженные фото сохраняются как data-URL внутри контента.
+- Вход в демо-админку: пароль `bunny-demo` (подсказка есть на странице входа). Это демо-режим: пароль и ключ хранилища видны в клиентском коде, поэтому не используйте его для конфиденциальных данных.
+- Ключ публикации задаётся в `static/static-config.js`.
+
+Команды:
+
+```powershell
+node scripts/build-pages.js        # пересобрать docs/
+node scripts/publish-static.js     # опубликовать docs/data/content.json в textdb.online (сброс к демо)
+node scripts/serve-pages.js 4180   # локальная проверка: http://localhost:4180/zooglazov/
+python qa/static_check.py http://localhost:4180/zooglazov/
+```
+
+Чтобы обновить опубликованный сайт, закоммитьте изменения и `docs/` в ветку `main`. В настройках репозитория GitHub Pages должен быть указан источник `main` / `/docs`.
+
 ## Безопасность
 
 - Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
@@ -149,7 +179,16 @@ python qa/e2e_admin.py http://localhost:3100
 - `qa/public_check.py` — 72 проверки публичной части: поиск, фильтры, сортировка, карточка, галерея, 404, квиз, магазины, мобильное меню и отсутствие горизонтальной прокрутки, SEO-файлы.
 - `qa/e2e_admin.py` — 88 проверок админ-панели: вход, список, создание карточки с загрузкой фото, черновик/публикация, предпросмотр, `Ctrl+S`, защита от потери изменений, дублирование/удаление, категории, настройки, резервная копия и импорт, мобильная админка. В конце скрипт возвращает демо-контент.
 
-Скриншоты проверок сохраняются в `qa/shots/` (каталог исключён из git).
+Статическая демо-версия для GitHub Pages (запускать при `node scripts/serve-pages.js 4180` или против опубликованного адреса):
+
+```powershell
+python qa/static_check.py http://localhost:4180/zooglazov/
+python qa/static_check.py https://prismacat-ui.github.io/zooglazov/
+```
+
+- `qa/static_check.py` — 44 проверки: hash-маршрутизация, каталог, карточка, якоря, квиз, магазины, мобильное меню, вход в демо-админку, создание и публикация карточки с фото, видимость новой карточки в отдельном браузере и сброс к демо-контенту.
+
+Скриншоты проверок сохраняются в `qa/shots/` и `qa/shots-static/` (каталоги исключены из git).
 
 ## Структура проекта
 
@@ -172,12 +211,21 @@ zooglazov/
   tests/
     model.test.js        тесты модели контента
     server.test.js       интеграционные тесты API и сервера
+  static/
+    static-api.js        демо-API для GitHub Pages (перехват /api/*, публикация в textdb.online)
+    static-config.js     адрес хранилища, ключ публикации и демо-пароль
+  scripts/
+    build-pages.js       сборка статической версии в docs/
+    publish-static.js    публикация docs/data/content.json в textdb.online
+    serve-pages.js       локальный сервер статической сборки под /zooglazov/
+  docs/                  собранная статическая версия для GitHub Pages (генерируется build-pages.js)
   qa/
     public_check.py      E2E публичной части (Playwright)
     e2e_admin.py         E2E админ-панели (Playwright)
+    static_check.py      E2E статической версии на GitHub Pages (Playwright)
   .env.example           шаблон настроек
   .gitignore
-  package.json           скрипты start/test, без зависимостей
+  package.json           скрипты start/test/build:pages/publish:pages/serve:pages, без зависимостей
   README.md
 ```
 

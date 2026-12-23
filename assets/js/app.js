@@ -37,11 +37,23 @@
   const DIFFICULTY_OPTION = { 'Низкая': 'Низкая — просто', 'Средняя': 'Средняя', 'Высокая': 'Высокая' };
   const CARE_FALLBACK_ICONS = ['home', 'food', 'brush', 'activity', 'heart', 'drop', 'sun', 'shield', 'users', 'paw'];
 
+  const STATIC_MODE = Boolean(window.__ZOO_STATIC__);
+  const STATIC_BASE = (window.ZOO_STATIC_CONFIG && window.ZOO_STATIC_CONFIG.base) || '';
+
   const state = {
     content: null,
     catalog: { q: '', category: 'all', difficulty: 'all', sort: 'popular' },
     quiz: { step: 0, answers: {}, done: false }
   };
+
+  function currentLocation() {
+    if (STATIC_MODE) {
+      const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
+      const qi = raw.indexOf('?');
+      return { path: qi >= 0 ? raw.slice(0, qi) : raw, search: qi >= 0 ? raw.slice(qi) : '' };
+    }
+    return { path: location.pathname, search: location.search };
+  }
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -114,7 +126,7 @@
       setMetaProp('meta[name="twitter:image"]', 'content', abs);
     }
     const canonical = document.head.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', location.origin + location.pathname);
+    if (canonical) canonical.setAttribute('href', STATIC_MODE ? location.origin + STATIC_BASE + '/' : location.origin + location.pathname);
   }
 
   /* ---------- карточки ---------- */
@@ -406,7 +418,7 @@
 
   /* ---------- каталог ---------- */
   function normalizeCatalogFromUrl() {
-    const p = new URLSearchParams(location.search);
+    const p = new URLSearchParams(currentLocation().search);
     const rawCat = p.get('category') || 'all';
     const foundCat = categories().find((c) => c.id === rawCat || c.slug === rawCat);
     const difficulty = ['Низкая', 'Средняя', 'Высокая'].includes(p.get('difficulty')) ? p.get('difficulty') : 'all';
@@ -453,7 +465,8 @@
     if (c.difficulty !== 'all') p.set('difficulty', c.difficulty);
     if (c.sort !== 'popular') p.set('sort', c.sort);
     const qs = p.toString();
-    history.replaceState({}, '', '/animals' + (qs ? '?' + qs : ''));
+    if (STATIC_MODE) history.replaceState({}, '', '#/animals' + (qs ? '?' + qs : ''));
+    else history.replaceState({}, '', '/animals' + (qs ? '?' + qs : ''));
   }
 
   function renderCatalog() {
@@ -1067,7 +1080,7 @@
   /* ---------- роутер ---------- */
   function renderRoute(opts) {
     const o = opts || {};
-    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const path = currentLocation().path.replace(/\/+$/, '') || '/';
     const main = document.getElementById('main');
     if (!main) return;
     toggleMenu(false);
@@ -1099,7 +1112,7 @@
 
     updateNav(path);
     if (o.scroll !== false) {
-      if (location.hash) {
+      if (!STATIC_MODE && location.hash) {
         const target = document.getElementById(location.hash.slice(1));
         if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
         else window.scrollTo(0, 0);
@@ -1111,6 +1124,13 @@
   }
 
   function navigate(url) {
+    if (STATIC_MODE) {
+      const target = new URL(url, 'http://local.invalid');
+      const next = '#' + target.pathname + target.search + (target.hash || '');
+      if (location.hash === next || (!location.hash && next === '#/')) renderRoute({ scroll: true });
+      else location.hash = next;
+      return;
+    }
     const target = new URL(url, location.href);
     if (target.origin !== location.origin) { location.href = url; return; }
     const next = target.pathname + target.search + target.hash;
@@ -1125,10 +1145,34 @@
   /* ---------- глобальные обработчики ---------- */
   function bindGlobal() {
     document.addEventListener('click', (e) => {
+      if (STATIC_MODE) {
+        const anchor = e.target.closest('a[href]');
+        const raw = anchor && anchor.getAttribute('href');
+        if (anchor && raw && raw.startsWith('#') && !raw.startsWith('#/')) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const target = document.getElementById(raw.slice(1));
+          if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          return;
+        }
+      }
       const a = e.target.closest('a[data-link]');
       if (!a) return;
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target === '_blank' || a.hasAttribute('download')) return;
+      if (STATIC_MODE) {
+        const raw = a.getAttribute('href') || '';
+        if (raw.startsWith('#/')) {
+          e.preventDefault();
+          toggleMenu(false);
+          if (location.hash === raw) renderRoute({ scroll: true });
+          else location.hash = raw;
+        } else if (raw.startsWith('/') && !raw.startsWith('//')) {
+          e.preventDefault();
+          toggleMenu(false);
+          navigate(raw);
+        }
+        return;
+      }
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       e.preventDefault();
@@ -1165,7 +1209,8 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 920) toggleMenu(false);
     });
-    window.addEventListener('popstate', () => renderRoute({ scroll: false }));
+    if (STATIC_MODE) window.addEventListener('hashchange', () => renderRoute({ scroll: true }));
+    else window.addEventListener('popstate', () => renderRoute({ scroll: false }));
   }
 
   function showBootError(message) {
@@ -1195,7 +1240,7 @@
     const app = document.getElementById('app');
     app.innerHTML = `<div class="site">${headerHTML()}<main id="main" class="main" tabindex="-1"></main>${footerHTML()}</div>`;
     bindGlobal();
-    renderRoute({ scroll: !location.hash });
+    renderRoute({ scroll: STATIC_MODE || !location.hash });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

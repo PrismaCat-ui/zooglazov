@@ -90,6 +90,9 @@ test('нормализация очищает опасные и лишние д�
   assert.equal(a.seoTitle.length, 80);
   assert.equal(a.seoDescription.length, 200);
   assert.equal(a.createdAt, '2026-01-02T03:04:05.000Z');
+  assert.equal(M.cleanImage('data:image/webp;base64,AAAA'), 'data:image/webp;base64,AAAA');
+  assert.equal(M.cleanImage('data:text/html;base64,AAAA'), '');
+  assert.equal(M.cleanImage('javascript:alert(1)'), '');
 });
 
 test('строгая валидация отклоняет карточки без названия и категории', () => {

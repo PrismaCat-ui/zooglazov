@@ -1,11 +1,26 @@
-'use strict';
-
 /*
  * Общая модель контента сайта «Братец Кролик — всё о животных».
- * Используется сервером, тестами и (косвенно) админ-панелью через API.
+ * Работает и в Node.js (require), и в браузере (window.ZooModel) —
+ * используется сервером, тестами, статической сборкой для GitHub Pages.
  */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('node:crypto'));
+  } else {
+    root.ZooModel = factory(null);
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (nodeCrypto) {
+'use strict';
 
-const crypto = require('node:crypto');
+function randomHex(bytes) {
+  if (nodeCrypto && typeof nodeCrypto.randomBytes === 'function') return nodeCrypto.randomBytes(bytes).toString('hex');
+  const arr = new Uint8Array(bytes);
+  if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') crypto.getRandomValues(arr);
+  else for (let i = 0; i < bytes; i++) arr[i] = Math.floor(Math.random() * 256);
+  let out = '';
+  for (let i = 0; i < bytes; i++) out += arr[i].toString(16).padStart(2, '0');
+  return out;
+}
 
 const CATEGORY_COLORS = [
   { id: 'coral', label: 'Коралл' },
@@ -97,7 +112,10 @@ function cleanUrl(value, opts) {
 }
 
 function cleanImage(value) {
-  return cleanUrl(value, { relative: true });
+  const s = String(value == null ? '' : value).trim();
+  // data:-URL изображения допустимы для статической демо-версии (загрузка без сервера)
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length <= 9 * 1024 * 1024) return s;
+  return cleanUrl(s, { relative: true });
 }
 
 function cleanBool(value) {
@@ -151,12 +169,12 @@ function uniqueSlug(base, taken, maxLen) {
     if (!taken.has(candidate)) return candidate;
     n += 1;
   }
-  return `${slug.slice(0, limit - 7)}-${crypto.randomBytes(2).toString('hex')}`;
+  return `${slug.slice(0, limit - 7)}-${randomHex(2)}`;
 }
 
 function makeId(prefix, taken) {
   for (let i = 0; i < 20; i++) {
-    const id = `${prefix}-${crypto.randomBytes(4).toString('hex')}`;
+    const id = `${prefix}-${randomHex(4)}`;
     if (!taken.has(id)) return id;
   }
   return `${prefix}-${Date.now().toString(36)}`;
@@ -425,7 +443,7 @@ function adminMeta() {
   };
 }
 
-module.exports = {
+return {
   CATEGORY_COLORS,
   CATEGORY_COLOR_IDS,
   DIFFICULTIES,
@@ -453,3 +471,4 @@ module.exports = {
   publicContent,
   adminMeta
 };
+});

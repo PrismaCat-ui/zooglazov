@@ -6,7 +6,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/model.test.js tests/server.test.js"
+    "test": "node --test tests/model.test.js tests/server.test.js",
+    "build:pages": "node scripts/build-pages.js",
+    "publish:pages": "node scripts/publish-static.js",
+    "serve:pages": "node scripts/serve-pages.js"
   },
   "engines": {
     "node": ">=20"
