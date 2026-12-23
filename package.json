@@ -1,0 +1,14 @@
+{
+  "name": "zooglazov",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Братец Кролик — всё о животных: энциклопедия питомцев с удобной админ-панелью для карточек животных",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/model.test.js tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

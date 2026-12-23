@@ -1,0 +1,45 @@
+# Источники фотографий
+
+Все фотографии загружены с Unsplash и используются по лицензии Unsplash License.
+
+- `assets/img/hero-rabbit.webp` — https://images.unsplash.com/photo-1529040181623-e04ebc611e25
+- `assets/img/hero-cat.webp` — https://images.unsplash.com/photo-1536589961747-e239b2abbec2
+- `assets/img/hero-corgi.webp` — https://images.unsplash.com/photo-1597633425046-08f5110420b5
+- `assets/img/hero-gecko.webp` — https://images.unsplash.com/photo-1615798763618-183906cd14b2
+- `assets/img/animals/koshka.webp` — https://images.unsplash.com/photo-1583795128727-6ec3642408f8
+- `assets/img/animals/koshka-2.webp` — https://images.unsplash.com/photo-1536589961747-e239b2abbec2
+- `assets/img/animals/meyn-kun.webp` — https://images.unsplash.com/photo-1573865526739-10659fec78a5
+- `assets/img/animals/meyn-kun-2.webp` — https://images.unsplash.com/photo-1787129351543-5e9b42e7df6e
+- `assets/img/animals/british.webp` — https://images.unsplash.com/photo-1727683024583-c7ce0cf9e691
+- `assets/img/animals/sobaka.webp` — https://images.unsplash.com/photo-1537204696486-967f1b7198c8
+- `assets/img/animals/sobaka-2.webp` — https://images.unsplash.com/photo-1509393011839-182e9b61f10f
+- `assets/img/animals/korgi.webp` — https://images.unsplash.com/photo-1597633425046-08f5110420b5
+- `assets/img/animals/korgi-2.webp` — https://images.unsplash.com/photo-1769072532894-d0a4ad06d415
+- `assets/img/animals/korgi-3.webp` — https://images.unsplash.com/photo-1537151608828-ea2b11777ee8
+- `assets/img/animals/retriver.webp` — https://images.unsplash.com/photo-1552053831-71594a27632d
+- `assets/img/animals/retriver-2.webp` — https://images.unsplash.com/photo-1530281700549-e82e7bf110d6
+- `assets/img/animals/krolik.webp` — https://images.unsplash.com/photo-1535241749838-299277b6305f
+- `assets/img/animals/krolik-2.webp` — https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308
+- `assets/img/animals/krolik-3.webp` — https://images.unsplash.com/photo-1591382386627-349b692688ff
+- `assets/img/animals/morskaya-svinka.webp` — https://images.unsplash.com/photo-1612267168669-679c961c5b31
+- `assets/img/animals/morskaya-svinka-2.webp` — https://images.unsplash.com/photo-1767932106791-b076c9bdd5f0
+- `assets/img/animals/homyak.webp` — https://images.unsplash.com/photo-1676918555382-fcd06a483e25
+- `assets/img/animals/homyak-2.webp` — https://images.unsplash.com/photo-1425082661705-1834bfd09dca
+- `assets/img/animals/shinshilla.webp` — https://images.unsplash.com/photo-1779873448732-f33bc6967a2d
+- `assets/img/animals/popugaj.webp` — https://images.unsplash.com/photo-1560595643-90bb555b2eaa
+- `assets/img/animals/popugaj-2.webp` — https://images.unsplash.com/photo-1560813562-fd09315f5ce8
+- `assets/img/animals/korella.webp` — https://images.unsplash.com/photo-1759384278288-14f680d9cae7
+- `assets/img/animals/korella-2.webp` — https://images.unsplash.com/photo-1517101724602-c257fe568157
+- `assets/img/animals/kanarejka.webp` — https://images.unsplash.com/photo-1654181925544-4b9f45943cc4
+- `assets/img/animals/guppi.webp` — https://images.unsplash.com/photo-1711826949944-78aa8b7be563
+- `assets/img/animals/petushok.webp` — https://images.unsplash.com/photo-1769006604234-8f6e32bb0d77
+- `assets/img/animals/petushok-2.webp` — https://images.unsplash.com/photo-1538719501547-bc023056a8b6
+- `assets/img/animals/zolotaya-rybka.webp` — https://images.unsplash.com/photo-1668862347626-70a980820f06
+- `assets/img/animals/zolotaya-rybka-2.webp` — https://images.unsplash.com/photo-1788195188809-92bec4db841b
+- `assets/img/animals/eublefar.webp` — https://images.unsplash.com/photo-1615798763618-183906cd14b2
+- `assets/img/animals/eublefar-2.webp` — https://images.unsplash.com/photo-1633767319476-d43c16b828c4
+- `assets/img/animals/aksolotl.webp` — https://images.unsplash.com/photo-1763755876890-a3acebd28ed5
+- `assets/img/animals/aksolotl-2.webp` — https://images.unsplash.com/photo-1712874364529-2d17f6111bb1
+- `assets/img/animals/horyok.webp` — https://images.unsplash.com/photo-1615087240969-eeff2fa558f2
+- `assets/img/animals/horyok-2.webp` — https://images.unsplash.com/photo-1780124752744-3797175a0729
+- `assets/img/animals/horyok-3.webp` — https://images.unsplash.com/photo-1780124752704-b237abf3721e
