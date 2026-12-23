@@ -23,14 +23,14 @@ function randomHex(bytes) {
 }
 
 const CATEGORY_COLORS = [
-  { id: 'coral', label: 'Коралл' },
-  { id: 'amber', label: 'Янтарь' },
-  { id: 'leaf', label: 'Листва' },
+  { id: 'coral', label: 'Апельсин' },
+  { id: 'amber', label: 'Лимон' },
+  { id: 'leaf', label: 'Бирюза' },
   { id: 'sky', label: 'Небо' },
-  { id: 'indigo', label: 'Индиго' },
+  { id: 'indigo', label: 'Кобальт' },
   { id: 'violet', label: 'Сирень' },
-  { id: 'rose', label: 'Роза' },
-  { id: 'teal', label: 'Бирюза' }
+  { id: 'rose', label: 'Фуксия' },
+  { id: 'teal', label: 'Аква' }
 ];
 const CATEGORY_COLOR_IDS = CATEGORY_COLORS.map((c) => c.id);
 

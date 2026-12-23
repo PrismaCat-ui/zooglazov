@@ -247,7 +247,7 @@ test('статика, админка и запрет доступа к данн�
   const asset = await fetch(base + '/assets/img/hero-rabbit.webp');
   assert.equal(asset.status, 200);
   assert.equal(asset.headers.get('content-type'), 'image/webp');
-  const font = await fetch(base + '/assets/fonts/onest-cyrillic.woff2');
+  const font = await fetch(base + '/assets/fonts/golos-cyrillic.woff2');
   assert.equal(font.status, 200);
   assert.equal(font.headers.get('content-type'), 'font/woff2');
 
